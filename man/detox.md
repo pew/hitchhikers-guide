@@ -1,4 +1,13 @@
+---
+date created: Monday, February 2nd 2026, 7:58:13 am
+date modified: Sunday, November 29th 2026, 8:10:44 am
+tags:
+  - rename
+---
+
 # detox
+
+- see also [f2](/man/f2)
 
 sanitze file names. yes, you still need this in 2019, even with applications developed in 2019. sad story man, sad story.
 
