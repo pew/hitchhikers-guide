@@ -9,6 +9,68 @@ title: raspbian / raspberry pi os
 
 # raspbian / raspberry pi os
 
+## image and preconfigure a raspberry pi headlessly
+
+### 1. find your disk
+
+```shell
+lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS
+```
+
+set the **whole disk**, not a partition like `sdX1`:
+
+```shell
+DISK=/dev/sdX
+```
+
+### 2. download and write the image
+
+this gets the latest raspberry pi os lite (64-bit), which runs on the pi 3, 4 and 5:
+
+```shell
+URL=https://downloads.raspberrypi.com/raspios_lite_arm64_latest
+curl -fL -o raspios.img.xz $URL
+echo "$(curl -fsSL $URL.sha256 | cut -d' ' -f1)  raspios.img.xz" > raspios.sha256
+```
+
+unmount the disk, write the image:
+
+```shell
+sudo umount ${DISK}?*
+sha256sum -c raspios.sha256 && xzcat raspios.img.xz | sudo dd of=$DISK bs=4M conv=fsync status=progress
+sudo partprobe $DISK
+```
+
+### 3. add your settings
+
+change the hostname (`foobar`), the user (`foo`) and the ssh key:
+
+```shell
+sudo mount ${DISK}1 /mnt   # built-in sd card reader: ${DISK}p1
+sudo tee /mnt/user-data <<'EOF'
+#cloud-config
+hostname: foobar
+manage_etc_hosts: true
+enable_ssh: true
+ssh_pwauth: false
+users:
+  - name: foo
+    groups: users,adm,sudo
+    shell: /bin/bash
+    lock_passwd: true
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKE foo@bar
+EOF
+sudo umount /mnt
+```
+
+keep `#cloud-config` as the very first line, otherwise the file gets ignored.
+
+`foo` has no password. you can only log in with the ssh key, and `sudo` doesn't ask for anything.
+
+[cloud-init on raspberry pi os](https://www.raspberrypi.com/news/cloud-init-on-raspberry-pi-os/)
+
 ## create user for ssh on headless pi
 
 the raspberry pi OS doesn't ship with the `pi` user anymore ([see here for more information and how to create a user](https://www.raspberrypi.com/news/raspberry-pi-bullseye-update-april-2022/)), they have outlined several ways how to create a user. so here's my own copy paste reference for the future when I need a user on a headless pi:
