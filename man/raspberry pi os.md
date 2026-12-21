@@ -1,17 +1,20 @@
 ---
 date created: Monday, February 2nd 2026, 7:58:13 am
-date modified: Sunday, April 12th 2026, 11:36:26 am
+date modified: Monday, December 21st 2026, 8:32:53 am
 tags:
   - raspberrypi
   - rpi
+  - raspbian
 title: raspbian / raspberry pi os
 ---
 
-# raspbian / raspberry pi os
+# raspberry pi os
+
+formerly known as raspbian
 
 ## image and preconfigure a raspberry pi headlessly
 
-### 1. find your disk
+**1. find your disk**
 
 ```shell
 lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS
@@ -23,7 +26,7 @@ set the **whole disk**, not a partition like `sdX1`:
 DISK=/dev/sdX
 ```
 
-### 2. download and write the image
+ **2. download and write the image**
 
 this gets the latest raspberry pi os lite (64-bit), which runs on the pi 3, 4 and 5:
 
@@ -41,7 +44,7 @@ sha256sum -c raspios.sha256 && xzcat raspios.img.xz | sudo dd of=$DISK bs=4M con
 sudo partprobe $DISK
 ```
 
-### 3. add your settings
+**3. add your settings**
 
 change the hostname (`foobar`), the user (`foo`) and the ssh key:
 

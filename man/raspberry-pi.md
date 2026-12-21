@@ -1,6 +1,6 @@
 ---
 date created: Monday, December 23rd 2019, 10:56:44 am
-date modified: Sunday, April 12th 2026, 11:45:40 am
+date modified: Monday, December 21st 2026, 8:33:26 am
 tags:
   - raspberrypi
   - rpi
@@ -8,7 +8,7 @@ tags:
 
 # raspberry pi
 
-[see also raspberry pi os / raspbian](raspbian%20%3A%20raspberry%20pi%20os.md)
+[see also raspberry pi os](raspberry%20pi%20os.md)
 
 ## disable wifi / bluetooth
 
