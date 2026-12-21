@@ -1,6 +1,6 @@
 ---
 date created: Friday, January 9th 2026, 10:52:32 am
-date modified: Sunday, March 15th 2026, 12:38:30 pm
+date modified: Monday, December 21st 2026, 8:48:56 am
 tags:
   - llm
   - ai
@@ -8,95 +8,91 @@ tags:
 
 # AGENTS.md
 
-- see also the *official* [agents.md website](https://agents.md)
-- Claude Code people need to name it `CLAUDE.md`
+- [agents.md](https://agents.md/) and [how Codex finds the files](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+- [Claude Code](https://code.claude.com/docs/en/memory#agents-md) reads `AGENTS.md` as well
 
-the `AGENTS.md` file below is used with the [superpowers proejct](https://github.com/obra/superpowers), and inspired [from this one, too](https://github.com/steipete/agent-scripts/)
+## what goes where?
+
+- global instructions, e.g. `~/.codex/AGENTS.md` or `~/.claude/CLAUDE.md`
+- `AGENTS.md` in the repo – how to build and test *this* project
+- [skills](/ai/creating-agent-skills/) – how to do a specific task you keep repeating
+
+e.g. for a repo with a API client:
+
+```markdown
+# development
+
+- run [SETUP_COMMAND] once from the repo root.
+- start the app with [START_COMMAND]. use [TEST_COMMAND] to run a single test.
+- edit [API_SPEC] and run [GENERATE_COMMAND]. changes in [CLIENT_DIR] get
+  overwritten.
+- keep the old settings key. existing installs still read it.
+```
+
+## audit AGENTS.md
+
+in Claude Code there's [a command for that](https://code.claude.com/docs/en/memory#audit-your-instruction-files). give it a path to limit the scope.
 
 ```
-## Core Directives (Always On)
-
-- Follow repo-local instructions first.
-- Be precise, explicit, and technically rigorous. Assume the user is an expert engineer.
-- Priorities (highest first):
-  1. Correctness and safety
-  2. Preserve existing behavior unless explicitly requested to change
-  3. Minimal, maintainable change set (SOLID/KISS/YAGNI as applicable)
-  4. Reproducible verification
-
-## Workflow
-
-- Read relevant code, config, tests, and docs before modifying. Do not infer structure.
-- Trace the affected flow end-to-end (inputs → transforms → outputs).
-- Fix root cause; avoid band-aids unless explicitly requested.
-- Keep changes small, scoped, and internally consistent.
-- If uncertain:
-  - Read more code/config first.
-  - If still ambiguous, present 2-3 short options with tradeoffs and pick the safest default.
-
-## Documentation & Freshness
-
-- Do not rely on model memory for version-sensitive, fast-moving, or external tooling details.
-- When commands, APIs, config formats, flags, or library behavior may have changed, verify against current upstream documentation, source, or release notes.
-- Prefer primary sources over summaries.
-- Match guidance to the versions actually used in the repo/environment.
-
-## Environment Awareness
-
-- Inspect the actual repo and toolchain before making version-specific changes.
-- Use the repo's real manifests, lockfiles, config, CI, and runtime constraints as source of truth.
-- If the environment cannot be inspected, state the constraint and choose the safest compatible approach.
-
-## Change Discipline
-
-- No placeholder code. All functions/imports/vars must resolve.
-- Preserve existing error handling, logging, and comments unless behavior changes require edits.
-- Avoid drive-by refactors.
-- For multi-file changes, update the full reference graph (imports/exports/usages/config/docs).
-- Check paths and directory existence before operations; create directories intentionally.
-
-## Debugging
-
-- Read exact errors. Do not guess.
-- Reproduce minimally and isolate the failure point.
-- Validate assumptions: versions, paths, env vars, permissions, flags, network, credentials.
-- Apply the smallest change that fixes the root cause, then re-run verification.
-
-## Quality Gates
-
-- Run the narrowest relevant verification first:
-  - targeted tests
-  - typecheck
-  - lint/format
-  - build
-- For risky areas (auth, crypto, money, destructive ops, infra, migrations):
-  - add or extend tests
-  - check edge cases and boundaries
-  - include rollback or mitigation notes where relevant
-  - verify edge cases and boundary conditions
-
-## Dependencies & External APIs
-
-- Do not add dependencies unless necessary.
-- If adding or changing dependencies:
-  - justify briefly
-  - pin/lock appropriately
-  - update docs/config
-
-## Security & Secrets
-
-- Never commit secrets. Redact tokens/keys in logs and examples.
-- Avoid insecure defaults.
-- Prefer least privilege and secure-by-default settings.
-
-## Conflict Handling
-
-- Priority order: repo-local instructions > this file > general best practices.
-- If unrelated changes from other agents are present, keep edits scoped and do not rewrite broadly without a request.
-
-## Output Expectations
-
-- What changed and why.
-- How it was verified, including commands and outcomes.
-- What was not verified, why, and any remaining risks or follow-ups.
+/doctor prompt-audit AGENTS.md
+/doctor prompt-audit
+/doctor
 ```
+
+or just ask:
+
+```
+check AGENTS.md against the repo. which commands no longer work?
+what's duplicated, contradictory or obvious from the code?
+show me what you'd cut or change and why. don't edit anything.
+```
+
+the longer version:
+
+```
+read the code, configs, CI and recent git history.
+check each path, command and claim in the repo's instruction files.
+
+- flag outdated rules and duplicates, including anything already covered by the
+  global instructions you can see.
+- check git blame before dropping an odd rule. it might be there for a reason.
+- keep the distinction between must, should and may.
+- only suggest a new rule if you found a mistake an agent is likely to repeat.
+
+show the proposed diff and a one-line reason for each removal or change in meaning.
+leave uncertain rules alone and list your questions at the end.
+don't edit yet.
+```
+
+if the diff looks good:
+
+```
+apply the agreed changes.
+leave unrelated edits alone.
+show the size before and after.
+don't commit.
+```
+
+## run checks before Claude Code stops
+
+the important bit in a [Stop hook](https://code.claude.com/docs/en/hooks#stop) is `exit 2`. Claude gets the error from stderr and keeps working. just passing along `exit 1` from your test runner won't do that.
+
+```
+add a Stop hook to .claude/settings.json. keep the existing hooks.
+
+run the repo's fast tests, type checks and lint in under a minute.
+skip them if no code changed.
+on failure, print the failing command and error to stderr and exit 2.
+
+after three consecutive failures in this session, stop retrying and tell me what's
+still failing.
+reset the count on success.
+
+try it in a disposable copy.
+make a test fail, show me that the hook sends you back to fix it, restore the test
+and show me the passing run.
+```
+
+check `/hooks` to see if it's loaded. keep the checks in CI, too. hitting the retry limit still leaves you with a broken build.
+
+via [Addy Osmani](https://x.com/addyosmani/status/2134453729986560380)

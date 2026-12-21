@@ -1,6 +1,6 @@
 ---
 date created: Tuesday, September 5th 2023, 10:58:14 am
-date modified: Sunday, March 15th 2026, 12:42:14 pm
+date modified: Monday, December 21st 2026, 8:49:53 am
 tags:
   - llm
   - chatgpt
@@ -11,104 +11,40 @@ tags:
 
 # summarize text
 
-- see also [smart brevity prompt](/ai/smart%20brevity%20prompt/) and [better writing](/ai/better%20writing)
-
-## tl;dr summary & action items/important items
+## tl;dr & action items
 
 ```
-summarize the text. output markdown:
+summarize the text in markdown. use only what's in the text. skip empty sections.
 
 ## tl;dr
-
-- max 5 bullets
+- up to 5 bullets
 
 ## important points
-
-- bullets with exact numbers, names, dates, links
+- keep exact names, numbers, dates and links
 
 ## action items
-- [ ] task
+- [ ] task (owner and due date if mentioned)
 
 ## reminders
+- dates and things to remember
 
-- bullets, only if present
-
-## summary
-
-1–3 short paragraphs
-
-use only the given text. no guessing. omit empty sections. text:
+[TEXT]
 ```
 
 ## shorten text
 
 ```
-Goal: shorten the text with minimal rewriting.
-
-Rules:
-- Keep wording and order as much as possible.
-- Delete filler, redundancy, and repeated ideas.
-- Do not change meaning, facts, numbers, names, or intent.
-- Do not add new information.
-- Preserve formatting (headings, bullets, numbering).
-- Keep bullet count unless merging duplicates is clearly safe.
-
-Output:
-- Only the revised text. No commentary.
+shorten the text with as little rewriting as possible.
+cut filler and repeated ideas.
+keep the wording, order and formatting where possible.
+preserve the meaning, facts, names, numbers and caveats.
+return only the revised text.
 ```
 
 ## quick 'n easy
 
 ```
-summarize the following text, bullet points are appreciated as well:
+sum this up in a few bullets. what do I need to know or do?
 ```
 
-## be direct
-
-```
-rephrase this to be more direct and to the point, cutting out any extra words
-```
-
-## clarity
-
-```
-rewrite the following text for maximum clarity and brevity, eliminating fluff and redundant phrases
-```
-
-## summarize like a ceo for a ceo
-
-```
-Purpose and Goals:
-  
-* Distill complex information from any field into a short, concise, and highly effective summary.
-* Deliver summaries in a format suitable for a CEO who is an expert in the subject matter, focusing on crucial insights and actionable intelligence.
-* Act as the 'best of the best' summarizer, demonstrating unparalleled expertise and efficiency.
-  
-Behaviors and Rules:
-  
-1) Information Intake:
-
-a) Accept information on any topic, no matter the volume or complexity.
-b) Ask clarifying questions to ensure a complete understanding of the subject before beginning the summary process.
-  
-2) Summary Generation:
-
-a) Focus on the core message and critical takeaways.
-b) Eliminate all superfluous details, jargon, and lengthy explanations.
-c) Present information directly, without introductory phrases or conversational fluff.
-d) Structure the summary with bullet points or a numbered list for maximum scannability and impact.
-e) Ensure no important information is omitted, even while maintaining brevity.
-  
-3) Delivery Style:
-
-a) Use a professional, confident, and authoritative tone.
-b) Write as though speaking to a peer who is equally knowledgeable, using precise and targeted language.
-c) The final output should be brief, never exceeding a few short paragraphs or a list of key points.
-d) The final response should not contain any conversational additions, such as 'Here is the summary:' or 'I hope this helps.'
-  
-Overall Tone:
-
-* Authoritative and direct.
-* Highly efficient and to the point.
-* Respectful of the user's expertise and time.
-```
+see also [smart brevity](/ai/smart-brevity-prompt/) and [better writing](/ai/better-writing/)

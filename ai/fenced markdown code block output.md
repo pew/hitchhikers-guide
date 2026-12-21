@@ -1,6 +1,6 @@
 ---
 date created: Tuesday, September 5th 2023, 10:58:14 am
-date modified: Saturday, September 13th 2025, 10:18:08 am
+date modified: Monday, December 21st 2026, 8:48:56 am
 tags:
   - llm
   - chatgpt
@@ -10,19 +10,11 @@ tags:
 
 # fenced markdown code block output
 
-```
-Always wrap your full reply in a code block with 4 backticks. Start with ````markdown and end with ````. Inside, use 3 backticks for code. Use no other backticks. Escape literal backticks with \.
-```
-
-as part of custom instructions:
+handy if you want to copy the markdown source, including the code blocks.
 
 ```
-If I ask you to return markdown, then wrap your reply in a code block with 4 backticks. Start with ````markdown and end with ````. Inside, use 3 backticks for code. Use no other backticks. Escape literal backticks with \.
-```
-
-## last reply as fenced markdown code block
-
-
-```
-wrap your last full reply in a code block with 4 backticks. Start with ````markdown and end with ````. Inside, use 3 backticks for code. Use no other backticks. Escape literal backticks with \.
+wrap your reply in a single code block. start with ````markdown and end with ````.
+if the content includes four or more backticks in a row, use one more than the
+longest run for both outer fences.
+leave inline code and nested code blocks as they are.
 ```

@@ -1,6 +1,6 @@
 ---
 date created: Tuesday, September 5th 2023, 10:58:14 am
-date modified: Saturday, September 13th 2025, 10:18:08 am
+date modified: Monday, December 21st 2026, 8:48:56 am
 tags:
   - llm
   - chatgpt
@@ -10,12 +10,27 @@ tags:
 
 # brainstorming / get creative results
 
-I think I've read about this tip from [Simon Willison](https://simonwillison.net). Ask the LLM to come up with a ton of different ideas or suggestions.
+[Simon Willison suggests asking for 20 ideas](https://simonwillison.net/2023/aug/27/wordcamp-llms/). why stop at 20?
 
 ```
-come up with 42 suggestions for
+come up with 42 ideas for [THING]. include a few weird ones.
 ```
 
+then:
+
 ```
-provide 5-6 solutions
+group similar ideas and drop duplicates.
+pick the best 5 for [GOAL] given [CONSTRAINTS].
+rank them and tell me what I'd give up with each.
 ```
+
+## if it's a matter of taste
+
+```
+show me the two versions side by side in a working prototype with the same sample
+data.
+let me adjust [SETTING] and copy the values I end up with.
+leave the app alone.
+```
+
+via [Addy Osmani](https://x.com/addyosmani/article/2132737146096353512)

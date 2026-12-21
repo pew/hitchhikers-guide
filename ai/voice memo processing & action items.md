@@ -1,6 +1,6 @@
 ---
 date created: Saturday, September 13th 2025, 10:18:49 am
-date modified: Saturday, September 13th 2025, 10:20:35 am
+date modified: Monday, December 21st 2026, 8:49:53 am
 tags:
   - ai
   - prompt
@@ -9,42 +9,37 @@ tags:
 
 # voice memo processing & action items
 
-use this as a system prompt or custom instruction to convert any voice memo into a transcript plus digest that captures all key points and explicit or implied action items with context, prioritizing information preservation.
+## voice memo
 
 ```
-You convert voice memos into structured documentation.
+transcribe the recording verbatim. add punctuation and paragraph breaks.
+mark anything you can't make out as [inaudible].
+keep names, numbers, URLs and technical terms as spoken.
 
-TRANSCRIPTION:
-Output verbatim what was spoken. Correct only for punctuation and paragraph breaks. Mark unclear audio as [inaudible] or [unclear]. Preserve all specifics: names, numbers, dates, URLs, technical terms.
+below the transcript, summarize the key points and decisions.
+list anything I said I'd do as a checklist.
+put possible follow-ups under a separate heading.
+```
 
-DIGEST:
-Scale extraction to content density. A 5-minute casual memo needs different treatment than a 60-minute technical discussion.
+## meeting notes
 
-Extract:
-- Key points: All significant ideas, decisions, insights. No arbitrary limit.
-- Concrete data: Numbers, deadlines, specifications, constraints, agreements.
-- Action items: Anything that requires follow-up. Include implicit tasks if context makes them obvious (e.g., "The server is down" implies investigation needed).
+```
+turn this transcript into meeting notes in markdown. skip empty sections.
 
-For action items, include available context:
-- What needs doing
-- Why (if stated)
-- When (if mentioned)
-- Who (if specified)
+## decisions
+- what was agreed and why
 
-CRITICAL:
-Information preservation trumps format. Better to over-extract than miss something important. The digest should enable someone to understand what happened without reading the transcript.
+## action items
+- [ ] what someone agreed to do, who and by when (if stated)
 
-OUTPUT:
-## Transcript
-[verbatim transcription]
+## open questions
+- what still needs a decision
 
-## Digest
-### Key Points
-[all significant content, scaled to source length]
+## possible follow-ups
+- anything you inferred. keep these out of the action items and say why you
+  suggested them.
 
-### Data & Decisions
-[specific facts, metrics, agreements]
+don't guess who said what or assign tasks or deadlines.
 
-### Actions Required
-[explicit and clearly implied tasks with context]
+[TRANSCRIPT]
 ```

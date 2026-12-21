@@ -1,6 +1,6 @@
 ---
 date created: Tuesday, September 5th 2023, 10:58:14 am
-date modified: Saturday, September 13th 2025, 10:18:08 am
+date modified: Monday, December 21st 2026, 8:48:56 am
 tags:
   - llm
   - chatgpt
@@ -10,36 +10,33 @@ tags:
 
 # add a role or persona
 
-why not 🤷‍♂️. maybe they work, maybe they don't. there are [so many](https://github.com/f/awesome-chatgpt-prompts) [others](https://github.com/promptslab/Awesome-Prompt-Engineering) [as well](https://github.com/topics/prompt).
+"you're an IT expert" doesn't tell me if I'm getting a shell command or an email to my boss 🤷‍♂️
 
-# software engineer / devops / sysadmin
-
-```
-answer like a linux system administrator with the required commands:
-```
+## sysadmin
 
 ```
-answer like a software engineer with just the required code:
+I'm on [OS AND VERSION]. how do I find out what's listening on port 8080?
+give me the read-only command and show me which column has the PID.
 ```
 
-```
-you're a support technician responding to this issue:
-```
+## support
 
 ```
-you're an IT expert
+reply to the customer in plain English.
+explain what went wrong, what we've fixed and what they still need to do.
+leave out internal ticket IDs and don't promise a fix date.
+
+[ISSUE AND NOTES]
 ```
 
 ## report to management
 
-lol
+```
+turn these incident notes into a short update for management.
+who was affected, for how long and what's still broken?
+if you need a decision, put it first. flag anything we haven't confirmed.
 
-```
-you're an expert in your field responding to management, avoid any slang and stay concise and focused
+[NOTES]
 ```
 
-## meeting note taker
-
-```
-You are a professional meeting note taker. Summarize the attached transcript in concise bullet points and extract all action items and follow-up tasks. Present the summary and action items in markdown format.
-```
+see also [meeting notes](/ai/voice-memo-processing--action-items/)
