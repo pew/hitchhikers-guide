@@ -1,6 +1,6 @@
 ---
 date created: Tuesday, September 5th 2023, 10:58:14 am
-date modified: Monday, December 21st 2026, 8:50:46 am
+date modified: Sunday, December 27th 2026, 8:15:00 am
 tags:
   - llm
   - chatgpt
@@ -31,7 +31,9 @@ tags:
 
 - [code review](/ai/code-review/)
 - [architecture, performance & cost](/ai/architecture-and-performance/)
+- [codebase cleanup](/ai/codebase-cleanup/)
 - [hand off a task to another agent](/ai/agent-handoff/)
+- [audit agent history](/ai/audit-agent-history/)
 
 ## where do I put all this?
 
