@@ -1,6 +1,6 @@
 ---
 date created: Sunday, December 27th 2026, 8:15:00 am
-date modified: Sunday, December 27th 2026, 8:15:00 am
+date modified: Tuesday, December 29th 2026, 7:38:00 am
 tags:
   - ai
   - llm
@@ -69,4 +69,24 @@ and stay within GitHub API rate limits. finish with the open items I should look
 at first.
 ```
 
-via [Theo](https://x.com/theo/status/2136193752117252340)
+## dependency & supply-chain audit
+
+```
+Audit this repository to minimize its third-party supply-chain attack surface. Inspect all dependency manifests, lockfiles, build/CI configs, scripts, container/infra files, and ecosystem extension lists (plugins, collections, roles, providers, actions, vendored or external tools). Never assume any declared package or extension is required; verify how it is actually used across the repo. Do not modify any files yet; return a prioritized report.
+
+Identify third-party dependencies, packages, libraries, collections, plugins, or utilities in any of these categories:
+1. Unused: Declared or installed, but not referenced by code, configs, pipelines, scripts, or dynamic/implicit loaders. Verify before flagging to avoid false positives.
+2. Convenience-only: Thin wrappers or helpers that can be replaced with a small amount of straightforward first-party code.
+3. Legacy compatibility: Polyfills, shims, backports, or workarounds that only exist to support outdated browsers, operating systems, or runtime versions.
+4. Redundant with built-ins for actual usage: Replaced by—or only used for a subset already covered by—built-in language, standard library, runtime, browser/OS, or stock tool/framework features, even if the package offers unused extra features or switching requires raising minimum supported versions.
+
+For each finding, report:
+- Name, where it is declared, and its category
+- Actual usage in this repo, why it is removable or replaceable, and the stock/native or first-party alternative
+- Breaking impact: any minimum browser, OS, runtime, or tool version bump or behavior change required
+- Removal value: rough migration effort vs. supply-chain reduction (transitive footprint, install scripts, maintenance status)
+
+Skip actively used dependencies whose distinctive features are genuinely needed. Rank recommendations from highest impact and lowest effort to highest effort.
+```
+
+slop audit, test purge and stale PR/issue prompts via [Theo](https://x.com/theo/status/2136193752117252340).
