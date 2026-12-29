@@ -1,6 +1,6 @@
 ---
 date created: Friday, January 9th 2026, 10:52:32 am
-date modified: Sunday, December 27th 2026, 8:40:00 am
+date modified: Tuesday, December 29th 2026, 10:15:00 am
 tags:
   - llm
   - ai
@@ -127,6 +127,25 @@ If the file is already good, say so and change nothing. Then wait for my approva
 
 make sure your agents keep enough history – see [audit agent history](/ai/audit-agent-history/).
 
+## audit self-imposed rules
+
+useful for long-running agents that accumulate memory rules or take offhand
+constraints too literally:
+
+```
+review the assumptions, temporary constraints and self-made rules you've
+accumulated in this session or in memory files.
+
+flag anything not backed by my current goal or explicit project requirements,
+including offhand remarks you may be taking too literally. suggest cuts for
+redundant or contradictory rules, while keeping real safety and approval
+boundaries intact.
+
+don't edit anything yet.
+```
+
+via [Sholto Douglas](https://x.com/_sholtodouglas/status/2136543791209455758) (noted by [Simon Willison](https://simonwillison.net/2026/Dec/26/sholto-douglas/)).
+
 ## run checks before Claude Code stops
 
 the important bit in a [Stop hook](https://code.claude.com/docs/en/hooks#stop) is `exit 2`. Claude gets the error from stderr and keeps working. just passing along `exit 1` from your test runner won't do that.
@@ -150,3 +169,23 @@ and show me the passing run.
 check `/hooks` to see if it's loaded. keep the checks in CI, too. hitting the retry limit still leaves you with a broken build.
 
 via [Addy Osmani](https://x.com/addyosmani/status/2134453729986560380)
+
+## turn past bugs into CI checks
+
+instead of piling more prose rules into `AGENTS.md`, turn recurring bug fixes
+into automated checks:
+
+```
+review the last 30 bug fixes in git history and find regressions our current CI
+checks would still miss.
+
+add the simplest robust check that would have caught each one — prefer types or
+lint rules over brittle tests. prove each check fails on the commit before the
+fix and passes with it.
+
+keep changes small, skip one-off issues that aren't worth guarding and report
+any live bugs or gaps you find.
+```
+
+best for repeat failure modes and catching live bugs, not unseen future bugs.
+via [Boris Cherny](https://x.com/bcherny/status/2136639215517786301); see also the [Actual Budget experiment](https://news.sulat.com/p/boris-chernys-prompt-turns-old-bugs-into-ci-checks).

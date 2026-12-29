@@ -1,6 +1,6 @@
 ---
 date created: Monday, December 21st 2026, 8:49:53 am
-date modified: Sunday, December 27th 2026, 8:15:00 am
+date modified: Tuesday, December 29th 2026, 10:15:00 am
 tags:
   - ai
   - llm
@@ -30,6 +30,16 @@ now make them prove it:
 ```
 pick the most promising change and show me how to test the claim.
 what would prove my friend wrong? don't change anything yet.
+```
+
+same goal without the framing — push past obvious tweaks:
+
+```
+assume this code has a major performance opportunity we've overlooked.
+find the biggest bottleneck, profile it, explore non-obvious solutions and
+benchmark the best one against the baseline.
+keep the outputs identical and leave the benchmark alone.
+if there's no real win, say so. don't invent a speedup.
 ```
 
 ## hunt for a 10x win

@@ -1,6 +1,6 @@
 ---
 date created: Monday, December 21st 2026, 8:50:46 am
-date modified: Monday, December 21st 2026, 8:50:46 am
+date modified: Tuesday, December 29th 2026, 10:15:00 am
 tags:
   - ai
   - llm
@@ -18,6 +18,20 @@ try it in the running app with [TEST DATA].
 show me [SCREENSHOT, RECORDING OR BEFORE/AFTER NUMBERS].
 don't change the test that decides whether this worked.
 ```
+
+## surface unstated decisions
+
+append this to an implementation prompt (especially UI or architecture work) so
+the agent doesn't quietly lock in generic defaults:
+
+```
+as you implement this, record meaningful decisions I didn't specify, including
+the alternatives and trade-offs.
+at the end, give me a concise review of those choices so I can correct them.
+don't silently deviate from explicit requirements.
+```
+
+via [Thariq](https://x.com/trq212/status/2136923689232855137).
 
 ## new chat, same problem
 
@@ -54,4 +68,4 @@ what can run unattended and which decisions need me?
 give me the plan first.
 ```
 
-via [Addy Osmani](https://x.com/addyosmani/article/2132737146096353512). keep repo rules in [AGENTS.md](/ai/agents.md/).
+handoff prompts via [Addy Osmani](https://x.com/addyosmani/article/2132737146096353512). keep repo rules in [AGENTS.md](/ai/agents.md/).
