@@ -1,6 +1,6 @@
 ---
 date created: Sunday, December 27th 2026, 8:15:00 am
-date modified: Tuesday, December 29th 2026, 7:38:00 am
+date modified: Tuesday, December 29th 2026, 8:04:00 am
 tags:
   - ai
   - llm
@@ -72,21 +72,22 @@ at first.
 ## dependency & supply-chain audit
 
 ```
-Audit this repository to minimize its third-party supply-chain attack surface. Inspect all dependency manifests, lockfiles, build/CI configs, scripts, container/infra files, and ecosystem extension lists (plugins, collections, roles, providers, actions, vendored or external tools). Never assume any declared package or extension is required; verify how it is actually used across the repo. Do not modify any files yet; return a prioritized report.
+Audit this repository to minimize its third-party supply-chain attack surface. Inspect all dependency manifests, lockfiles, build/CI configs, scripts, container/infra files, and ecosystem extension lists (plugins, collections, roles, providers, actions, vendored or external tools). Never assume any declared package or extension is required; verify how it is actually used across the repo. Do not modify any files yet; return a concise, prioritized report.
 
 Identify third-party dependencies, packages, libraries, collections, plugins, or utilities in any of these categories:
 1. Unused: Declared or installed, but not referenced by code, configs, pipelines, scripts, or dynamic/implicit loaders. Verify before flagging to avoid false positives.
-2. Convenience-only: Thin wrappers or helpers that can be replaced with a small amount of straightforward first-party code.
+2. Trivial wrappers: Tiny helpers replaceable with a few lines of obvious first-party code. Do not suggest hand-rolling real tools, protocols, auth, schedulers, or anything with meaningful edge cases to maintain.
 3. Legacy compatibility: Polyfills, shims, backports, or workarounds that only exist to support outdated browsers, operating systems, or runtime versions.
-4. Redundant with built-ins for actual usage: Replaced by—or only used for a subset already covered by—built-in language, standard library, runtime, browser/OS, or stock tool/framework features, even if the package offers unused extra features or switching requires raising minimum supported versions.
+4. Redundant with built-ins for actual usage: Replaced by—or only used for a subset already covered by—built-in language, standard library, runtime, browser/OS APIs, stock distro/OS packages, or stock tool/framework features, even if the package offers unused extra features or switching requires raising minimum supported versions.
+5. Source red flags: Unpinned, unverified, abandoned, or moved/renamed upstream sources (especially code fetched and executed directly).
 
 For each finding, report:
 - Name, where it is declared, and its category
-- Actual usage in this repo, why it is removable or replaceable, and the stock/native or first-party alternative
+- Actual usage in this repo, why it is removable or risky, and the stock/native or safer alternative
 - Breaking impact: any minimum browser, OS, runtime, or tool version bump or behavior change required
-- Removal value: rough migration effort vs. supply-chain reduction (transitive footprint, install scripts, maintenance status)
+- Removal value: rough effort vs. supply-chain reduction (transitive footprint, install scripts, maintenance status)
 
-Skip actively used dependencies whose distinctive features are genuinely needed. Rank recommendations from highest impact and lowest effort to highest effort.
+Skip actively used tools and dependencies that would take non-trivial code or maintenance to replace. Keep the report high-signal and concise, ranked from highest risk/impact and lowest effort to highest effort.
 ```
 
 slop audit, test purge and stale PR/issue prompts via [Theo](https://x.com/theo/status/2136193752117252340).
