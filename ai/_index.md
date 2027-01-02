@@ -1,6 +1,6 @@
 ---
 date created: Tuesday, September 5th 2023, 10:58:14 am
-date modified: Sunday, December 27th 2026, 8:15:00 am
+date modified: Saturday, January 2nd 2027, 7:37:00 am
 tags:
   - llm
   - chatgpt
@@ -32,6 +32,7 @@ tags:
 - [code review](/ai/code-review/)
 - [architecture, performance & cost](/ai/architecture-and-performance/)
 - [codebase cleanup](/ai/codebase-cleanup/)
+- [work through open issues](/ai/codebase-cleanup/#work-through-open-issues)
 - [hand off a task to another agent](/ai/agent-handoff/)
 - [audit agent history](/ai/audit-agent-history/)
 

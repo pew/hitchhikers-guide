@@ -1,6 +1,6 @@
 ---
 date created: Sunday, December 27th 2026, 8:15:00 am
-date modified: Tuesday, December 29th 2026, 8:04:00 am
+date modified: Saturday, January 2nd 2027, 7:42:00 am
 tags:
   - ai
   - llm
@@ -67,6 +67,74 @@ once I approve, recheck each item for new activity right before closing it.
 leave a short reason, note that it was an automated pass and can be reopened,
 and stay within GitHub API rate limits. finish with the open items I should look
 at first.
+```
+
+## work through open issues
+
+```
+read every open issue in full, including all comments, and start
+implementing them. use subagents throughout. don't stop at a plan.
+
+1. investigate
+   have subagents check each issue against the current code, git
+   history, related issues and existing PRs. reproduce reported
+   bugs where possible. figure out what the author actually wants
+   and whether their proposed solution makes sense.
+
+2. challenge
+   give each issue to a second agent whose job is to argue against
+   implementing it. is it already solved? is there an existing
+   feature that does this? does it belong in this project? would
+   it introduce more complexity than it's worth? is there a much
+   simpler way to solve the underlying problem?
+
+3. prioritize
+   group duplicates and issues with a common root cause. identify
+   dependencies and conflicting changes. prioritize by actual user
+   impact, maintainer intent and confidence in the solution.
+   set aside anything that needs a product decision or more
+   information. keep working through the rest.
+
+4. implement
+   assign independent issues to subagents in separate worktrees.
+   work in small parallel batches. handle dependent changes in
+   order. give each agent the original issue and clear acceptance
+   criteria. let them investigate the implementation themselves.
+
+   follow existing patterns. fix the root cause. reuse what's
+   already there. no speculative abstractions, unnecessary
+   dependencies, new configuration options nobody asked for or
+   opportunistic refactoring. keep the diff as small as possible
+   while solving the entire problem.
+
+5. prove it
+   demonstrate that each fix fails before and works afterwards.
+   test observable behavior. check affected callers and edge
+   cases. don't weaken existing tests to make things pass.
+
+6. try to break it
+   have a fresh agent review each diff against the original issue.
+   look for missed requirements, regressions, unnecessary code
+   and simpler solutions. make them justify every new abstraction
+   and dependency. fix valid findings and verify again.
+
+7. integrate
+   review the combined changes for conflicts, duplicated logic
+   and unintended interactions. run the full relevant test suite.
+   repeat until every actionable issue is addressed.
+
+finish with a short report per issue: what changed, how you
+verified it, or why you left it alone.
+
+don't optimize for the number of issues closed. i'd rather have
+five fixes i'd happily merge than thirty i have to rewrite.
+
+commit each reviewed and verified fix separately. reference the
+issue number in the commit message. group issues that share a
+root cause into a single commit. keep commits small, self-contained
+and easy to revert.
+
+keep everything local. don't push, open PRs or modify issues.
 ```
 
 ## dependency & supply-chain audit
