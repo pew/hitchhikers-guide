@@ -1,6 +1,6 @@
 ---
 date created: Sunday, December 27th 2026, 8:15:00 am
-date modified: Saturday, January 2nd 2027, 7:42:00 am
+date modified: Saturday, January 2nd 2027, 8:06:00 am
 tags:
   - ai
   - llm
@@ -73,7 +73,15 @@ at first.
 
 ```
 read every open issue in full, including all comments, and start
-implementing them. use subagents throughout. don't stop at a plan.
+implementing them. don't stop at a plan.
+
+parallelize aggressively throughout. use independent subagents
+for investigation, challenges, implementation and code review.
+work in bounded batches (around 20-30 agents at a time, resources
+permitting). watch CPU and RAM. serialize only work that actually
+depends on other changes.
+
+never let an agent review its own implementation.
 
 1. investigate
    have subagents check each issue against the current code, git
@@ -97,8 +105,7 @@ implementing them. use subagents throughout. don't stop at a plan.
 
 4. implement
    assign independent issues to subagents in separate worktrees.
-   work in small parallel batches. handle dependent changes in
-   order. give each agent the original issue and clear acceptance
+   give each agent the original issue and clear acceptance
    criteria. let them investigate the implementation themselves.
 
    follow existing patterns. fix the root cause. reuse what's
